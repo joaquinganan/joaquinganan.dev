@@ -63,8 +63,8 @@ test("renders the public portfolio and E2E navigation contract", async () => {
   assert.match(html, /href="\/demos\/agentic-fin-tracker\.html"[^>]*>Watch demo</);
   const fs = await import("node:fs");
   const player = fs.readFileSync(new URL("../public/demos/agentic-fin-tracker.html", import.meta.url), "utf8");
-  assert.match(player, /<source src="\/demos\/agentic-fin-tracker-demo\.webm" type="video\/webm">/);
-  assert.match(player, /<source src="\/demos\/agentic-fin-tracker-demo\.mp4" type="video\/mp4">/);   // Safari / H.264 fallback
+  assert.match(player, /<source src="\/demos\/agentic-fin-tracker-demo\.webm\?v=\d+" type="video\/webm">/);
+  assert.match(player, /<source src="\/demos\/agentic-fin-tracker-demo\.mp4\?v=\d+" type="video\/mp4">/);   // Safari / H.264 fallback
   for (const f of ["agentic-fin-tracker-demo.webm", "agentic-fin-tracker-demo.mp4"]) {
     assert.ok(fs.statSync(new URL("../public/demos/" + f, import.meta.url)).size > 100000, f + " ships with the site");
   }

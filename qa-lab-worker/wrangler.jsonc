@@ -1,0 +1,15 @@
+{
+  "name": "joaquinganan-qa-lab",
+  "main": "index.ts",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "qa-lab",
+      "database_id": "d24cf961-1168-473f-80ab-0b1aba291e2a",
+      "migrations_dir": "../drizzle"
+    }
+  ]
+}

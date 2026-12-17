@@ -67,7 +67,7 @@ type LabData = {
 
 type LabStep = NonNullable<LabData["jobs"][number]["steps"]>[number];
 
-const API_BASE = "https://joaquinganan-dev.joaquinganan.chatgpt.site";
+const API_BASE = "https://joaquinganan-qa-lab.joaquinganan95.workers.dev";
 
 const labels = {
   en: {
@@ -342,7 +342,7 @@ export function QaAutomationLab({ language }: { language: Language }) {
   };
 
   const state = runState(data, language);
-  const isActive = dispatching || Boolean(requestId) || (data ? data.run.status !== "completed" : true);
+  const isActive = dispatching || Boolean(requestId) || (data !== null && data.run.status !== "completed");
   const testJob = data?.jobs.find((job) => job.name.toLowerCase().includes("test")) ?? data?.jobs[0];
   const progressSteps = awaitingRequestedRun ? [] : testJob?.steps ?? [];
 
@@ -410,7 +410,7 @@ export function QaAutomationLab({ language }: { language: Language }) {
           <p>{t.intro}</p>
         </div>
         <div className="qa-lab-run-control">
-          <button type="button" className="qa-run-button" onClick={dispatch} disabled={isActive}>
+          <button type="button" className="qa-run-button" onClick={dispatch} disabled={isActive || !data}>
             {isActive ? <LoaderCircle className="spin" aria-hidden="true" /> : <Play aria-hidden="true" />}
             {isActive ? t.running : t.run}
           </button>
